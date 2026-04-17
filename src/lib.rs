@@ -624,11 +624,9 @@ impl<T: TimeProvider, S: UStorageProvider> ULogger<T, S> {
     where
         F: FnOnce(O),
     {
-        if let Err(err) = tryresult {
-            match tryresult {
-                Ok(ok) => value(ok),
-                Err(err) => self.log(StatusLevel::Error, err),
-            }
+        match tryresult {
+            Ok(ok) => value(ok),
+            Err(err) => self.log(StatusLevel::Error, err),
         }
     }
 
